@@ -4,4 +4,8 @@ __pycache__/
 *.pyc
 *_marked.csv
 data/holdout.txt
+# 敏感训练真值（姓名+身份证式编码，SEC-01/SEC-07）：绝不入 git，处置见 docs/有效数据-格式契约.md
+有效数据.txt
+data/有效数据.txt
+**/有效数据*.txt
 namecore/tables/*.csv
