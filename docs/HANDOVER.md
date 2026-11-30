@@ -10,7 +10,7 @@
 > known_gaps：三张契约 CSV 不入库，干净克隆须 `--skip-missing`；`export_gender_guess.py` 硬编码 name_nlp 路径（§4 坑 6）；`docs/requests/` 工单目录尚未建立（派发单外，回执 §5.3 登记）。
 
 - 项目版本：`VERSION`=2.2.4（本轮仅文档/门禁整改，无契约变更，按 VER-07 不升版）。
-- 当前状态：W1 整改三批已完成，待 L2 审计复验；回执落 `audit/r01/AUDIT-RECEIPT.md`。
+- 当前状态：W1 整改三批已完成，r01 回执已提交（`audit/r01/AUDIT-RECEIPT.md`），待 L2 审计复验。
 - 验证入口：`bash scripts/check.sh`；干净环境 `python3 tests/anchor_check.py --skip-missing`。
 
 ### 0.1 待办
@@ -264,4 +264,4 @@ python3 -c "import json; s=json.load(open('data/train_stats.json')); print(s['tr
 
 ## 11. 下一步第一个动作
 
-r01 回执交 L2 审计复验：重跑回执第 6 节命令，抽查 P1/P2 的 diff，并验证 clean-clone 场景 `--skip-missing` 为 0 FAIL。
+r01 回执已提交：交 L2 审计复验——重跑回执第 6 节命令，抽查 P1/P2 的 diff，并验证 clean-clone 场景 `--skip-missing` 为 0 FAIL。
