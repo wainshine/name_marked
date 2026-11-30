@@ -3,7 +3,8 @@
 > 基于双层贝叶斯的中文姓名属性识别算法库：性别、出生年代、星座、四季、节气。
 > 定位：四仓协作中的**识别算法库**（name_nlp=训练管线 / name_tag=标签体系 / NameMoe=展示产品）。
 
-设计原理、数据血缘、踩坑史见 **[docs/HANDOVER.md](docs/HANDOVER.md)**；版本史见 **[docs/CHANGELOG.md](docs/CHANGELOG.md)**。
+设计原理、数据血缘、踩坑史见 **[docs/HANDOVER.md](docs/HANDOVER.md)**；版本史见 **[docs/CHANGELOG.md](docs/CHANGELOG.md)**；
+文档地图见 **[docs/README.md](docs/README.md)**，Agent 准则见 **[AGENTS.md](AGENTS.md)**，对外契约见 **[CONTRACTS.md](CONTRACTS.md)**。
 
 ## 快速开始
 
@@ -52,6 +53,8 @@ python scripts/batch_guess.py names_gbk.txt --encoding gbk     # GBK编码
 
 ```
 name_marked/
+├── AGENTS.md                      # Agent 准则（红线/停问/必读顺序/验证命令）
+├── CONTRACTS.md                   # 对外契约唯一书写处（三张 CSV + 5 个 guesser）
 ├── namecore/                      # Python 包
 │   ├── __init__.py                  #   暴露 guess_gender 等 5 个入口
 │   ├── core.py                      #   贝叶斯引擎（平滑/对数概率/双层回退）
@@ -62,9 +65,11 @@ name_marked/
 │   ├── train.py                     # 统一训练管线（单扫全数据，10表一次生成）
 │   ├── evaluate.py                  # holdout 评估（需先重训生成评估集）
 │   ├── batch_guess.py               # 批处理 CLI
+│   ├── check.sh                     # 本地门禁（单元测试 + 锚点自检）
 │   ├── export_unihan_year.py        # 导出 unihan_year.csv
 │   └── export_gender_guess.py       # 导出 gender_guess.csv
 ├── docs/
+│   ├── README.md                    # 文档地图（唯一位置约定 + 活文档索引）
 │   ├── HANDOVER.md                  # 交接文档（原理/决策/坑/测试体系/编码规范）
 │   ├── CHANGELOG.md                 # 更新记录
 │   └── 有效数据-格式契约.md          # 训练数据格式契约 + 敏感数据处置规则
@@ -77,28 +82,13 @@ name_marked/
     └── anchor_check.py              # 锚点自检（产物/契约/接口断言）
 ```
 
-## 对外契约清单
+## 对外契约
 
-以下产物被其他仓真实消费（已与对端代码核对），**格式冻结**，变更须先通知消费方：
-
-| 产物 | 格式 | 消费方 |
-|------|------|------|
-| `namecore/tables/gender_name.csv` | `given_name,female,male`，utf-8 | name_nlp s12 性别直查 |
-| `namecore/tables/gender_guess.csv` | `name,boy_prob`，utf-8-sig；键集=NameC 全集 − `gender_name` 已覆盖名（两表**互斥且互补**）；4 条隐含口径见 [name_nlp CONTRACTS 注 3](../name_nlp/docs/CONTRACTS.md#1-入向契约name_nlp-只读谁) | name_nlp s12 性别回退 |
-| `namecore/tables/unihan_year.csv` | `UniHan,Year,TF`，utf-8-sig，字升序+字内年代升序 | name_nlp s12 → NameMoe UniHan_Year |
-| `guess_gender(name) → (性别, 概率)` | 函数签名 | 直接使用方（requests 文档冻结） |
-| `guess_decade/zodiac/season/solar(name) → (标签, 概率, 分布)` | 函数签名 | 直接使用方 |
-
-反向输入契约：`export_gender_guess.py` 以 name_nlp 的 `NameC词频-修正.csv` 为键集来源（文件只读）；
-该表重建后必须重跑导出。
+三张契约 CSV 与 5 个 `guess_*` 函数的列名/列序/编码/不变量/失败模式/兼容承诺，**唯一书写处是
+[CONTRACTS.md](CONTRACTS.md)**；本文件不复述。改契约先走 name_nlp `docs/requests/` 工单，并同步
+[docs/CHANGELOG.md](docs/CHANGELOG.md)。
 
 再生命令：`python scripts/export_unihan_year.py` / `python scripts/export_gender_guess.py`。
-
-> **对账声明**（快照，非锚点；锚点见 `tests/anchor_check.py`）：已与 name_nlp **v2.1.0** 对账（2026-10-12）——
-> 三表表头/编码一致；`gender_guess` 与 `gender_name` **互斥且互补**（`gender_guess == NameC − gender_name`，
-> 交集 0、`NameC` 覆盖缺口 0）；`unihan_year` 40,416 行与对方 s12 `uy_rows` 一致（近 5 次运行零漂移，
-> 与已部署 `UniHan_Year.csv` 键集相等、TF 逐值 0 差异）。对端三条集合关系由 name_nlp `run_docchecks` C6 守；
-> 本仓侧由 `scripts/export_gender_guess.py` 收尾的"关系自证"守。下次对账只改本行日期与计数，勿升级为行数锚点。
 
 ## 环境与依赖
 
@@ -125,11 +115,14 @@ python scripts/evaluate.py                           # 评估（需评估集在�
 ## 如何跑测试
 
 ```bash
-python tests/test_guessers.py    # 单元测试（utils/5模型/先验/模式/train 标签函数边界）
-python tests/anchor_check.py     # 锚点自检（产物存在/契约格式/接口锚点/行数一致性）
+bash scripts/check.sh                         # 门禁：单元测试 + 锚点自检（改完必须跑）
+python3 tests/test_guessers.py                # 单元测试（utils/5模型/先验/模式/train 标签函数边界）
+python3 tests/anchor_check.py                 # 锚点自检（产物存在/契约格式/接口锚点/行数一致性）
+python3 tests/anchor_check.py --skip-missing  # 全新克隆（无 CSV）：缺失项记 SKIP，不全红
 ```
 
-两者全过 = 本仓完好。测试体系详见 [docs/HANDOVER.md](docs/HANDOVER.md)。
+门禁脚本退出码 0 = 本仓完好；干净环境用 `--skip-missing`（缺失 CSV 记 SKIP 并打印原因）。
+测试体系详见 [docs/HANDOVER.md](docs/HANDOVER.md)。
 
 ## License
 

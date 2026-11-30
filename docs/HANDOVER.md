@@ -1,6 +1,23 @@
 # name_marked 交接文档（HANDOVER）
 
-> 给接手者：这篇讲"为什么"，用法看 [README.md](../README.md)，版本史看 [CHANGELOG.md](CHANGELOG.md)。
+> 文档ID：NM-HOD-001｜状态：生效 v1.1｜归属：主会话｜生效：2026-12-01
+> 给接手者：这篇讲“为什么”，用法看 [README.md](../README.md)，版本史看 [CHANGELOG.md](CHANGELOG.md)。
+
+## 0. 状态快照
+
+> session_type：编码会话（W1 整改）｜goal：清零 name_marked W1 派发单（P1→P2→P3）并提交 r01 回执
+> writer/until：DSH 编码会话 / 2026-12-01｜audit_round：r01｜audit_baseline：`861a8093f8d251e5ec6debb2927c489c06073081`
+> known_gaps：三张契约 CSV 不入库，干净克隆须 `--skip-missing`；`export_gender_guess.py` 硬编码 name_nlp 路径（§4 坑 6）；`docs/requests/` 工单目录尚未建立（派发单外，回执 §5.3 登记）。
+
+- 项目版本：`VERSION`=2.2.4（本轮仅文档/门禁整改，无契约变更，按 VER-07 不升版）。
+- 当前状态：W1 整改三批已完成，待 L2 审计复验；回执落 `audit/r01/AUDIT-RECEIPT.md`。
+- 验证入口：`bash scripts/check.sh`；干净环境 `python3 tests/anchor_check.py --skip-missing`。
+
+### 0.1 待办
+
+- r01 回执待 L2 复验：按回执第 6 节重跑 §5 命令并抽查 diff。
+- P1 2010s+ 真实数据源 → 重训替换 2000s 插值列（阻塞：需新数据源，§8）。
+- P3 年度粒度字级年代表（暂缓：数据稀疏，§8）。
 
 ## 1. 项目来龙去脉
 
@@ -16,6 +33,7 @@
 | v2.2.2 | 2026-09-03 | 主会话2代自审计修复：anchor_check 缺 CSV 健壮化 + 训练标签函数边界测试 + 文档不一致清理 | docs/CHANGELOG.md v2.2.2 |
 | v2.2.3 | 2026-09-03 | 安全与健壮性复查修复：curl 去 --insecure + pkl 固定 protocol 4 + batch_guess 原子写 + 插值兜底补文档 | docs/CHANGELOG.md v2.2.3 |
 | v2.2.4 | 2026-10-12 | 跨仓对账登记（name_nlp 同步单 §三）+ 4 条隐含口径成文（§9 第 10-13 条）+ `export_gender_guess.py` 关系自证 + 锚点值改指 anchor_check | docs/CHANGELOG.md v2.2.4 |
+| 未发版 | 2026-12-01 | W1 文档与门禁整改（P1/P2/P3 清项；无契约变更，不升版） | `audit/r01/AUDIT-RECEIPT.md` |
 
 关键背景：训练真值 `有效数据.txt` 为敏感个人数据，上游 yiname 的原始输入已丢失、**不可再生**；移动硬盘为唯一真源，本机不常驻（契约见 [有效数据-格式契约.md](有效数据-格式契约.md)）。
 
@@ -41,7 +59,9 @@ name_nlp NameC词频-修正.csv (键集, 反向输入只读)
 跨仓纪律：**只允许文件契约，禁止 import 对方代码**（2026-08-30 审计裁定）。
 给本仓的改进需求走 name_nlp `docs/requests/` 机制；本仓消费 name_nlp 的 NameC 修正表为只读。
 
-## 3. 核心设计决策（每一条都是踩坑换来的）
+## 3. 决策与坑（核心设计决策）
+
+> 本节记录设计决策；踩坑清单见 §4。对外契约的不变量以 [CONTRACTS.md](../CONTRACTS.md) §3 为唯一书写处，本节不复述契约正文。
 
 ### 3.1 双层贝叶斯：人名级优先，字符级回退
 v1 性别/年代只有字符级（稀有字名不准），星座/四季/节气只有人名级（频次<10 直接"未知"，覆盖率 94%）。
@@ -108,18 +128,23 @@ holdout.txt 是同类衍生物，评估后即删（2026-08-30 已删现存副本
 10. **3 字名/4 字以上名**：训练数据无 3 字名（§3.3）；4 字以上名 pos_keys 返回空 → 输出"未知"（少数民族名，设计如此）
 11. **train_stats 字段名误导**：`unique_given_names` 实为"频次≥10 的人名数"（恰等于 `*_name` 表行数），非全量唯一人名数——后者在 pass2 前已释放未登记。字段名为历史遗留，无消费方（anchor_check 只读 `table_rows`），改名收益低于留痕成本，特此说明
 
-## 5. 测试体系说明
+## 5. 验证命令与测试体系
+
+> 本仓验证命令的唯一入口；交付门禁是 `scripts/check.sh`（单元测试 + 锚点自检）。
 
 ### 怎么跑
 
 ```bash
-python tests/test_guessers.py    # 单元测试（unittest, ~0.2s）
-python tests/anchor_check.py     # 锚点自检（只读断言, ~5s, 退出码 0/1）
-python scripts/evaluate.py       # 全量评估（需 holdout 在场, ~100s/332万行）
+bash scripts/check.sh                 # 门禁：单元测试 + 锚点自检，退出码 0 = 通过
+python3 tests/test_guessers.py        # 单元测试（unittest, ~0.2s）
+python3 tests/anchor_check.py         # 锚点自检（只读断言, ~5s, 退出码 0/1）
+python3 tests/anchor_check.py --skip-missing  # 干净克隆（无 CSV）：缺失项 SKIP，不全红
+python3 scripts/evaluate.py           # 全量评估（需 holdout 在场, ~100s/332万行）
 ```
 
 > 前提：CSV 模型表/契约表不入库（仅 pkl 入库，§3.5），anchor_check 的 §2 契约格式/§4 一致性
-> 依赖 CSV 在场，**需在训练机/产物齐备环境运行**；全新克隆环境下这些项会报产物缺失 FAIL，属预期。
+> 依赖 CSV 在场，**需在训练机/产物齐备环境运行**；干净环境用 `--skip-missing` 让缺失项记 SKIP
+> （缺失原因会打印，任一真实断言失败仍 FAIL）。
 
 ### 测什么
 
@@ -170,10 +195,10 @@ python scripts/evaluate.py       # 全量评估（需 holdout 在场, ~100s/332�
 - 新增三方库需用户批准
 
 ### 变更纪律
-- 改**契约文件**（3 个对外契约任一）：先经 name_nlp `docs/requests/` 机制通知 → 改完过 `anchor_check.py` + `test_guessers.py` → CHANGELOG 五要素留痕
+- 改**契约文件**（3 个对外契约任一）：先经 name_nlp `docs/requests/` 机制通知 → 改完过 `scripts/check.sh` → CHANGELOG 五要素留痕
 - name_nlp **NameC 修正表重建后**：必须重跑 `export_gender_guess.py`
 - 改训练逻辑：重训 → `evaluate.py` 对账基线（§5）→ 更新 train_stats.json
-- **git 提交/发版由用户本人执行**，Agent 只改代码与文档，绝不代提交
+- **git 提交/发版默认由业主本人执行**；本轮 W1 整改经业主显式授权由编码会话按批提交（不 push、不建/切分支、不改历史），发版仍只由业主签字
 
 ## 7. 审计原则（四仓统一文本，原文收录）
 
@@ -198,7 +223,7 @@ python scripts/evaluate.py       # 全量评估（需 holdout 在场, ~100s/332�
 
 ## 9. 不变量清单（改动违反任一条 = 破坏下游）
 
-> 本清单与 README「对外契约清单」同属对外契约。**对方侧的口径书写处是 [name_nlp docs/CONTRACTS.md](../../name_nlp/docs/CONTRACTS.md#1-入向契约name_nlp-只读谁) §1（I1-I3）+ 注 3**；
+> 本清单是交接视角的不变量摘要；**对外契约的唯一书写处是 [CONTRACTS.md](../CONTRACTS.md) §3**，冲突以 CONTRACTS 为准。**对方侧的口径书写处是 [name_nlp docs/CONTRACTS.md](../../name_nlp/docs/CONTRACTS.md#1-入向契约name_nlp-只读谁) §1（I1-I3）+ 注 3**；
 > 本文只登记"本仓必须保持什么"，不抄对方的理由与实现细节。对端三条集合关系由 name_nlp `run_docchecks` C6 守，本仓由 `export_gender_guess.py` 收尾的关系自证守。
 
 1. `gender_name.csv` 列序：`given_name,female,male`（name_nlp 按位置读 row[0..2]）
@@ -226,7 +251,8 @@ python scripts/evaluate.py       # 全量评估（需 holdout 在场, ~100s/332�
 
 ```bash
 cd /Users/wainshine/newAI/name_marked
-python3 tests/anchor_check.py        # 产物齐备时应全 PASS，退出码 0；全新克隆缺 CSV 时 §2/§4 报缺失属预期（§5）
+bash scripts/check.sh                # 门禁：单元测试 + 锚点自检，应退出码 0
+python3 tests/anchor_check.py --skip-missing  # 干净克隆缺 CSV：缺失项 SKIP，不全红（§5）
 python3 tests/test_guessers.py       # 应全 OK
 python3 -c "from namecore import guess_gender; print(guess_gender('王伟'))"   # ('男', ~0.9)
 head -2 namecore/tables/unihan_year.csv     # BOM + UniHan,Year,TF
@@ -235,3 +261,7 @@ python3 -c "import json; s=json.load(open('data/train_stats.json')); print(s['tr
 ```
 
 全部正常 = 环境与产物完好。之后先读 §3 设计决策再动手；改任何 §9 不变量前，先看 §6 变更纪律。
+
+## 11. 下一步第一个动作
+
+r01 回执交 L2 审计复验：重跑回执第 6 节命令，抽查 P1/P2 的 diff，并验证 clean-clone 场景 `--skip-missing` 为 0 FAIL。

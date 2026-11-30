@@ -5,7 +5,38 @@
 > - **同一天、同一大模块的更新，只允许动补丁位**（v1.0.0 → v1.0.1）
 > - 次版本晋升（v1.0.x → v1.1.0）**仅当用户主动要求**
 > - 主版本晋升（→ v2.0.0）**仅当项目推翻重来**；例外：v1.9.9 用尽才允许 v2.0.0
-> - **git 提交/发版由用户本人执行**，Agent 只改代码与文档，绝不代提交
+> - **git 提交/发版默认由业主本人执行**；本轮 W1 整改经业主显式授权由编码会话按批提交（不 push、不建/切分支、不改历史），发版仍只由业主签字
+
+## 未发版（W1 文档与门禁整改，2026-12-01）
+
+### 为什么改
+
+W1 派发单（`yiAgent/reports/w1-dispatch/name_marked.md`）核实后待办为 P1×1 + P2×6 + P3×1；
+本轮按 P1→P2→P3 清项，不动业务代码与数据，版本保持 2.2.4（无对外契约变更，按 VER-07 不升位）。
+
+### 改了什么
+
+- **P1 X-8**：`.gitignore` 增 `有效数据.txt`、`data/有效数据.txt`、`**/有效数据*.txt`；`docs/有效数据-格式契约.md` 处置规则补忽略生效确认（禁止 `git add -f`）。
+- **M-P1-1**：新建 `AGENTS.md`（B 档裁剪：红线/停问/必读顺序/验证命令）。
+- **M-P2-1**：新建 `docs/README.md` 文档地图（唯一位置约定 + 3 份活文档索引）。
+- **M-P2-3 + E-P2-05**：新建 `CONTRACTS.md`；README「对外契约清单」正文迁入，README 只留指针。
+- **M-P2-4**：`docs/HANDOVER.md`、`docs/有效数据-格式契约.md`、`docs/README.md` 加 META-02 头。
+- **M-P2-2 + E-P3-03**：新建 `scripts/check.sh` 门禁；`tests/anchor_check.py` 增 `--skip-missing`（干净克隆缺失 CSV 记 SKIP，默认仍 FAIL）。
+- **A-01（补漏）**：`docs/HANDOVER.md` 补齐五段（状态快照/待办/决策与坑/验证命令/下一步第一个动作）与 `session_type`/`goal`/`known_gaps`/`audit_round`/`audit_baseline`，过 `check_handover.py`。
+
+### 新契约是什么
+
+无产物/格式变更：3 张 CSV 与 5 个 `guess_*` 函数签名逐字未动；新增的是契约**书写处**（`CONTRACTS.md`）与门禁入口（`scripts/check.sh`）。契约内容以 CONTRACTS 为准。
+
+### 什么操作会破坏它
+
+- README/HANDOVER 重新复述契约正文（SSOT 漂移）；改 CONTRACTS 不同步对端工单。
+- 删掉 `scripts/check.sh` 或 anchor_check 的 `--skip-missing` 分支；把默认行为改为跳过缺失。
+- 把 `有效数据.txt` 加入暂存区（`git add -f` 绕过忽略）。
+
+### 对端仓库条目引用
+
+name_nlp `docs/CONTRACTS.md` §1 + 注 3（三表消费口径，2026-10-12 已对账）；本次无格式变更，无需重签。
 
 ## v2.2.4 (2026-10-12)
 
