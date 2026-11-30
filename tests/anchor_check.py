@@ -8,18 +8,24 @@
   3. 接口锚点: guess_* 返回形状与典型姓名方向
   4. 一致性: train_stats.json 记录的行数 vs CSV 实际行数
 
-前提: CSV 模型表/契约表不入库（仅 pkl 入库），全新克隆环境 §2/§4 会报产物缺失 FAIL，
-属预期——本脚本需在训练机/产物齐备环境运行。
+前提: CSV 模型表/契约表不入库（仅 pkl 入库），全新克隆环境无 CSV。
+  · 默认: 缺失 CSV 报 FAIL（训练机/产物齐备环境的严格模式）
+  · --skip-missing: 缺失 CSV 记 SKIP 并打印原因，其余断言照常；退出码只看 FAIL
+    （干净克隆用，满足 TST-05 可自证）
 
-什么算过: 全部断言 PASS，退出码 0；任一 FAIL 退出码 1
-用法: python3 tests/anchor_check.py
+什么算过: 无 FAIL 即退出码 0；任一 FAIL 退出码 1
+用法: python3 tests/anchor_check.py [--skip-missing]
 """
-import os, sys, json, csv
+import argparse
+import os
+import sys
+import json
+import csv
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLES = os.path.join(BASE_DIR, 'namecore', 'tables')
 
-_pass = _fail = 0
+_pass = _skip = _fail = 0
 
 
 def check(name, cond, detail=''):
@@ -32,6 +38,12 @@ def check(name, cond, detail=''):
         print(f'  FAIL {name}  {detail}')
 
 
+def skip(name, reason=''):
+    global _skip
+    _skip += 1
+    print(f'  SKIP {name}  {reason}')
+
+
 def count_lines(path):
     with open(path, 'rb') as f:
         return sum(1 for _ in f)
@@ -39,24 +51,40 @@ def count_lines(path):
 
 def missing_hint(path):
     return (f'{path} 不存在。模型/契约 CSV 不入库（仅 pkl 入库），'
-            f'全新克隆环境无 CSV 属预期；锚点自检需在训练机/产物齐备环境运行')
+            f'全新克隆环境无 CSV 属预期；锚点自检需在训练机/产物齐备环境运行，'
+            f'干净环境请加 --skip-missing')
 
 
 def main():
+    ap = argparse.ArgumentParser(description='锚点自检（只读断言）')
+    ap.add_argument('--skip-missing', action='store_true',
+                    help='缺失 CSV 记 SKIP 并继续（干净克隆用）；默认缺失报 FAIL')
+    args = ap.parse_args()
+
     print('== 1. 产物存在性 ==')
     models = ['gender', 'decade', 'zodiac', 'season', 'solar']
     for m in models:
         for tier in ['char', 'name']:
             p = os.path.join(TABLES, f'{m}_{tier}.csv.pkl')
             check(f'pkl {m}_{tier}', os.path.isfile(p) and os.path.getsize(p) > 1000)
+    csv_present = {}
     for f in ['unihan_year.csv', 'gender_guess.csv']:
         p = os.path.join(TABLES, f)
-        check(f'契约 {f}', os.path.isfile(p) and os.path.getsize(p) > 1000)
+        present = os.path.isfile(p) and os.path.getsize(p) > 1000
+        csv_present[f] = present
+        if present:
+            check(f'契约 {f}', True)
+        elif args.skip_missing:
+            skip(f'契约 {f}', missing_hint(p))
+        else:
+            check(f'契约 {f}', False, missing_hint(p))
 
     print('== 2. 契约格式 ==')
     uy = os.path.join(TABLES, 'unihan_year.csv')
-    if not os.path.isfile(uy):
-        check('unihan_year.csv 在场', False, missing_hint(uy))
+    if not csv_present['unihan_year.csv']:
+        if not args.skip_missing:
+            check('unihan_year.csv 在场', False, missing_hint(uy))
+        # --skip-missing 时已在 §1 记 SKIP，这里不重复
     else:
         with open(uy, 'rb') as f:
             check('unihan_year utf-8-sig', f.read(3) == b'\xef\xbb\xbf')
@@ -72,8 +100,10 @@ def main():
               str(anchor))
 
     gg = os.path.join(TABLES, 'gender_guess.csv')
-    if not os.path.isfile(gg):
-        check('gender_guess.csv 在场', False, missing_hint(gg))
+    if not csv_present['gender_guess.csv']:
+        if not args.skip_missing:
+            check('gender_guess.csv 在场', False, missing_hint(gg))
+        # --skip-missing 时已在 §1 记 SKIP，这里不重复
     else:
         with open(gg, 'rb') as f:
             check('gender_guess utf-8-sig', f.read(3) == b'\xef\xbb\xbf')
@@ -120,12 +150,17 @@ def main():
     for key, expected in stats['table_rows'].items():
         csv_path = os.path.join(TABLES, f'{key}.csv')
         if not os.path.isfile(csv_path):
-            check(f'{key}.csv 在场', False, missing_hint(csv_path))
+            if args.skip_missing:
+                skip(f'{key}.csv 行数==stats', missing_hint(csv_path))
+            else:
+                check(f'{key}.csv 在场', False, missing_hint(csv_path))
             continue
         actual = count_lines(csv_path) - 1
         check(f'{key} 行数==stats', actual == expected, f'{actual} vs {expected}')
 
-    print(f'\n结果: {_pass} PASS, {_fail} FAIL')
+    print(f'\n结果: {_pass} PASS, {_skip} SKIP, {_fail} FAIL')
+    if _skip:
+        print('（SKIP 项因 CSV 不在场；干净克隆属预期，真实断言的产物需在训练机/产物齐备环境复跑）')
     sys.exit(1 if _fail else 0)
 
 
