@@ -5,17 +5,22 @@
 
 ## 0. 状态快照
 
-> session_type：编码会话（W1 整改）｜goal：清零 name_marked W1 派发单（P1→P2→P3）并提交 r01 回执
-> writer/until：DSH 编码会话 / 2026-12-01｜audit_round：r01｜audit_baseline：`861a8093f8d251e5ec6debb2927c489c06073081`
-> known_gaps：三张契约 CSV 不入库，干净克隆须 `--skip-missing`；`export_gender_guess.py` 硬编码 name_nlp 路径（§4 坑 6）；`docs/requests/` 工单目录尚未建立（派发单外，回执 §5.3 登记）。
+> session_type：存量项目自审整改（review-1213）｜goal：按 yiAgent 规范自审→自修→自验并交付 `audit/review-1213/AUDIT-RECEIPT.md`
+> writer/until：DSH 编码会话（lead） / 2026-12-13｜audit_round：review-1213｜audit_baseline：`4f4516f5f1e38b51b25d8aaf9a97668101c4cf59`
+> known_gaps：三张契约 CSV 不入库，干净克隆须 `--skip-missing`；`export_gender_guess.py` 硬编码 name_nlp 路径（§4 坑 6）；
+> 历史 v2.2.0 训练运行无台账且输入已删、不可重建（`runs/README.md` 登记，自 2026-12-13 起新运行必记）；
+> `data/ref/nameb.txt`、`data/samples/明代进士人名1.2w.txt` 来源 URL 未登记（内容已核为公开姓氏/历史人名，无个人信息，`data/README.md` §5）；
+> W1 批历史提交作者为业主身份、无 AI trailer（GIT-14 不合规，按 GIT-06 不改史，回执 §5 登记）。
 
 - 项目版本：`VERSION`=2.2.4（本轮仅文档/门禁整改，无契约变更，按 VER-07 不升版）。
-- 当前状态：W1 整改三批已完成，r01 回执已提交（`audit/r01/AUDIT-RECEIPT.md`），待 L2 审计复验。
+- 当前状态：review-1213 自审整改已完成（data 登记 / requests 索引 / 运行台账 / README 九段），回执待提交（`audit/review-1213/AUDIT-RECEIPT.md`）；自审不替代 L2。
 - 验证入口：`bash scripts/check.sh`；干净环境 `python3 tests/anchor_check.py --skip-missing`。
 
 ### 0.1 待办
 
-- r01 回执待 L2 复验：按回执第 6 节重跑 §5 命令并抽查 diff。
+- review-1213 回执待 L2 复验：按回执第 6 节重跑命令并抽查 diff。
+- 2026-12-13 起训练/评估/导出/批处理必须写 `runs/{run_id}/manifest.json`（DAT-11）；v2.2.0 历史训练批不可重建、不补录。
+- `data/ref/nameb.txt`、`data/samples/明代进士人名1.2w.txt` 上游来源 URL 待追溯登记（P3，`data/README.md` §5）。
 - P1 2010s+ 真实数据源 → 重训替换 2000s 插值列（阻塞：需新数据源，§8）。
 - P3 年度粒度字级年代表（暂缓：数据稀疏，§8）。
 
@@ -34,6 +39,7 @@
 | v2.2.3 | 2026-09-03 | 安全与健壮性复查修复：curl 去 --insecure + pkl 固定 protocol 4 + batch_guess 原子写 + 插值兜底补文档 | docs/CHANGELOG.md v2.2.3 |
 | v2.2.4 | 2026-10-12 | 跨仓对账登记（name_nlp 同步单 §三）+ 4 条隐含口径成文（§9 第 10-13 条）+ `export_gender_guess.py` 关系自证 + 锚点值改指 anchor_check | docs/CHANGELOG.md v2.2.4 |
 | 未发版 | 2026-12-01 | W1 文档与门禁整改（P1/P2/P3 清项；无契约变更，不升版） | `audit/r01/AUDIT-RECEIPT.md` |
+| 未发版 | 2026-12-13 | review-1213 存量项目自审整改（data 登记 + requests 索引 + 运行台账 + README 九段；无契约变更，不升版） | `audit/review-1213/AUDIT-RECEIPT.md`（自审，不替代 L2） |
 
 关键背景：训练真值 `有效数据.txt` 为敏感个人数据，上游 yiname 的原始输入已丢失、**不可再生**；移动硬盘为唯一真源，本机不常驻（契约见 [有效数据-格式契约.md](有效数据-格式契约.md)）。
 
@@ -140,6 +146,8 @@ python3 tests/test_guessers.py        # 单元测试（unittest, ~0.2s）
 python3 tests/anchor_check.py         # 锚点自检（只读断言, ~5s, 退出码 0/1）
 python3 tests/anchor_check.py --skip-missing  # 干净克隆（无 CSV）：缺失项 SKIP，不全红
 python3 scripts/evaluate.py           # 全量评估（需 holdout 在场, ~100s/332万行）
+python3 ../yiAgent/scripts/project_selfcheck.py --project name_marked --run-tests  # 治理自检（含真实门禁）
+python3 ../yiAgent/scripts/check_drift.py --projects name_marked                   # manifest/数据版本/漂移
 ```
 
 > 前提：CSV 模型表/契约表不入库（仅 pkl 入库，§3.5），anchor_check 的 §2 契约格式/§4 一致性
@@ -264,4 +272,4 @@ python3 -c "import json; s=json.load(open('data/train_stats.json')); print(s['tr
 
 ## 11. 下一步第一个动作
 
-r01 回执已提交：交 L2 审计复验——重跑回执第 6 节命令，抽查 P1/P2 的 diff，并验证 clean-clone 场景 `--skip-missing` 为 0 FAIL。
+提交 review-1213 回执（`audit/review-1213/AUDIT-RECEIPT.md`），随后交 L2 复验：重跑回执第 3/6 节命令、抽查 diff，并验证 clean-clone 场景 `--skip-missing` 为 0 FAIL。

@@ -7,6 +7,43 @@
 > - 主版本晋升（→ v2.0.0）**仅当项目推翻重来**；例外：v1.9.9 用尽才允许 v2.0.0
 > - **git 提交/发版默认由业主本人执行**；本轮 W1 整改经业主显式授权由编码会话按批提交（不 push、不建/切分支、不改历史），发版仍只由业主签字
 
+## 未发版（review-1213 存量项目自审整改，2026-12-13）
+
+### 为什么改
+
+yiAgent review-1213 存量项目自审：按 B 档文档包 / SEC-03 / DAT-11 / API-10 逐项核对，发现
+`data/` 入库数据未登记来源与隐私级、缺 `docs/requests/` 工单索引、缺运行台账、README 九段语义不全。
+P0/P1=0；本轮只动文档与登记，不改业务代码与数据，版本保持 2.2.4（VER-07：无五类对外契约变更，不升位）。
+
+### 改了什么
+
+- **data 登记（SEC-03/DAT-11）**：新增 `data/README.md`（来源/隐私级 P2/哈希/行数/版本/缺口）与
+  `data/MANIFEST.json`（5 个入库文件：nameb、通用规范汉字表、待标记NameC-1k、明代进士人名1.2w、train_stats）。
+- **跨仓工单（API-10）**：新增 `docs/requests/README.md`（现行/历史工单索引、命名与闭环规则）；
+  历史两条（unihan-year、文档对账）登记为按当时口径在 CHANGELOG/HANDOVER 回应。
+- **运行台账（DAT-11/B 档）**：新增 `runs/README.md`（形态② `runs/<run_id>/manifest.json`、必记字段、何时写、历史缺口）
+  与首条真实运行 `runs/20261213-review1213-batch1/manifest.json`（batch_guess 1,000 行，含 input/output sha256）。
+- **README 九段（DOC-03）**：补"为什么做""文档地图""已知限制"三段，目录树补 data/README、runs/、audit/、docs/requests/。
+- **文档地图（DOC-07）**：`docs/README.md` 登记新增文档与审计轮次路径 `audit/<轮次>/`。
+- **HANDOVER（AUD-14）**：轮次改 `review-1213`、基线与下一步同步（随回执提交）。
+
+### 新契约是什么
+
+无产物/格式变更：3 张契约 CSV 与 5 个 `guess_*` 函数签名逐字未动（INV-1~INV-10 不变）。
+新增的是本仓**数据资产登记**（`data/MANIFEST.json`）与**运行台账机制**（`runs/`）；对 name_nlp 的读取方式与键集关系无影响。
+
+### 什么操作会破坏它
+
+- 改动 `data/` 入库文件却不同步 `data/MANIFEST.json` 的 sha256/行数（DAT-11/12）。
+- 把生成物（`namecore/tables/*.csv`、`*_marked.csv`、holdout）提交入库（DAT-02/SEC-01）。
+- 跨仓变更绕过 `docs/requests/` 只发消息（API-10）；删 `runs/` 台账或事后改写历史运行记录。
+- README/地图/HANDOVER 复述契约正文（SSOT 漂移，以 CONTRACTS 为准）。
+
+### 对端仓库条目引用
+
+name_nlp `docs/CONTRACTS.md` §1（I1-I3）+ 注 3（三表消费口径，2026-10-12 已对账）；本轮无契约变更，无需重签。
+回执：`audit/review-1213/AUDIT-RECEIPT.md`（自审，不替代 L2）。
+
 ## 未发版（W1 文档与门禁整改，2026-12-01）
 
 ### 为什么改

@@ -1,0 +1,32 @@
+{
+  "manifest_schema": 1,
+  "run_id": "20261213-review1213-batch1",
+  "run_type": "batch",
+  "purpose": "review-1213 自验证：batch_guess 批处理管线冒烟（1,000 行纯名，性别模型）",
+  "started_at": "2026-12-13T21:09:11+08:00",
+  "finished_at": "2026-12-13T21:09:11+08:00",
+  "elapsed_s": 0.0,
+  "command": "python3 scripts/batch_guess.py data/samples/待标记NameC-1k.csv --models gender --mode namec --output /tmp/name_marked-review1213-batch.csv",
+  "cwd": "/Users/wainshine/newAI/name_marked",
+  "git": "4f4516f",
+  "git_dirty": false,
+  "inputs": [
+    {
+      "path": "data/samples/待标记NameC-1k.csv",
+      "rows": 1000,
+      "sha256": "bd7e905ada6ac1c8604cdfc8d2d1cf7f616c9a682f29418b53504970e8618110"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/tmp/name_marked-review1213-batch.csv",
+      "rows": 1000,
+      "sha256": "703ad6152d34d9516d4f5a06476ddba8922864820e7545b1ef8be891253ada91",
+      "note": "批量标记结果（input,性别,性别概率）；写 /tmp 避免批量产物入 git"
+    }
+  ],
+  "status": "success",
+  "error": null,
+  "version": "v2026.12.13-703ad615",
+  "notes": "输出内容版本 <登记日>-<输出 sha8>；复跑命令见本 manifest 的 command 字段。"
+}

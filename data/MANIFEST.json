@@ -1,0 +1,137 @@
+{
+  "manifest_schema": 1,
+  "schema": "name_marked/data-manifest/1",
+  "dataset_group": "name_marked/data",
+  "description": "name_marked 仓内入库数据资产登记（来源/隐私/哈希/行数/版本）。生成物与敏感数据不入库，口径见 data/README.md。",
+  "owner": "name_marked 主会话",
+  "created_at": "2026-12-13T21:20:00+08:00",
+  "privacy_default": "P2",
+  "version_scheme": "vYYYY.MM.DD-<sha8>：日期=登记日，sha8=文件 sha256 前 8 位（DAT-25；原始生成日不可考）",
+  "files": [
+    {
+      "path": "data/ref/nameb.txt",
+      "role": "reference",
+      "encoding": "utf-8",
+      "line_endings": "CRLF",
+      "bytes": 5543,
+      "rows": 1074,
+      "sha256": "42b02413ceaa1f39e50580f461334a00bed8ac187b44e873d43eed591223e0d9",
+      "schema": {"version": "1", "columns": null, "description": "文本；首行 NameB 表头，其后一行一姓"},
+      "source": {
+        "kind": "legacy_local",
+        "uri": "git 628fe43 Initial commit",
+        "url": null,
+        "owner": "name_marked",
+        "license": "未登记（公开姓氏表；版权归原始提供方）"
+      },
+      "created_at": "2026-05-05T07:14:00+08:00",
+      "generator": {"command": null, "git": "628fe43", "git_dirty": null, "note": "历史遗留，生成脚本与上游 URL 未登记"},
+      "parent": null,
+      "privacy_level": "P2",
+      "privacy_note": "公开姓氏表，无个人信息",
+      "version": "v2026.12.13-42b02413",
+      "retention_cut": null
+    },
+    {
+      "path": "data/ref/《通用规范汉字表》（2013年）.txt",
+      "role": "reference",
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "bytes": 32882,
+      "rows": 8105,
+      "sha256": "ce50579273ac9a50dc0b986868c81ac8b1bbc51f7cd78a52017801e0fd440ae3",
+      "schema": {"version": "1", "columns": null, "description": "文本；3 行 # 注释 + 8,105 字（一行一字）"},
+      "source": {
+        "kind": "public_document",
+        "uri": "《通用规范汉字表》（2013 年 6 月公布）",
+        "url": null,
+        "owner": "国务院（公开标准文件）",
+        "license": "公开标准文件"
+      },
+      "created_at": "2026-05-05T07:14:00+08:00",
+      "generator": {"command": null, "git": "628fe43", "git_dirty": null, "note": "公开文件整理，整理脚本未登记"},
+      "parent": null,
+      "privacy_level": "P2",
+      "privacy_note": "公开标准文件，无个人信息",
+      "version": "v2026.12.13-ce505792",
+      "retention_cut": null
+    },
+    {
+      "path": "data/samples/待标记NameC-1k.csv",
+      "role": "sample",
+      "encoding": "utf-8-sig",
+      "line_endings": "LF",
+      "bytes": 8010,
+      "rows": 1000,
+      "sha256": "bd7e905ada6ac1c8604cdfc8d2d1cf7f616c9a682f29418b53504970e8618110",
+      "schema": {"version": "1", "columns": ["NameC"], "description": "CSV；表头 NameC + 1,000 个纯名"},
+      "source": {
+        "kind": "derived",
+        "uri": "name_nlp output/freq/NameC词频-修正.csv（只读抽样 1,000 名）",
+        "url": null,
+        "owner": "name_nlp",
+        "license": "随上游 name_nlp 数据口径（本仓未登记具体许可）"
+      },
+      "created_at": "2026-05-05T07:59:00+08:00",
+      "generator": {"command": "历史抽样（脚本未登记）", "git": "628fe43", "git_dirty": null, "note": "抽样脚本未留档；用途为批处理冒烟/抽检"},
+      "parent": [{"dataset": "name_nlp/NameC词频-修正", "version": null, "sha256": null, "note": "对端文件未登记哈希/版本（只读输入）"}],
+      "privacy_level": "P2",
+      "privacy_note": "仅姓名；无编码/联系方式/地址/姓名-身份映射",
+      "version": "v2026.12.13-bd7e905a",
+      "retention_cut": null
+    },
+    {
+      "path": "data/samples/明代进士人名1.2w.txt",
+      "role": "sample",
+      "encoding": "gbk",
+      "line_endings": "CRLF",
+      "bytes": 89542,
+      "rows": 12954,
+      "sha256": "e8d4ec616f8b8e24adc8b9e5ac1fd240ca1e14760e1f1cf0c47eccd7c70d8225",
+      "schema": {"version": "1", "columns": null, "description": "文本；一行一历史人物姓名（2–4 字），无表头"},
+      "source": {
+        "kind": "legacy_local",
+        "uri": "git 628fe43 Initial commit（公开历史人名资料）",
+        "url": null,
+        "owner": "未登记（原始提供方）",
+        "license": "未登记（公开历史资料；版权归原始提供方）"
+      },
+      "created_at": "2016-12-31T13:56:00+08:00",
+      "generator": {"command": null, "git": "628fe43", "git_dirty": null, "note": "历史遗留，生成脚本与上游 URL 未登记"},
+      "parent": null,
+      "privacy_level": "P2",
+      "privacy_note": "仅明代进士历史人物姓名；无在世自然人标识",
+      "version": "v2026.12.13-e8d4ec61",
+      "retention_cut": null
+    },
+    {
+      "path": "data/train_stats.json",
+      "role": "stats",
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "bytes": 719,
+      "rows": 1,
+      "sha256": "e82fd9fd198fa0356e909083f88598274d4a7410aceeb352752c8f39960259fa",
+      "schema": {"version": "1", "columns": null, "description": "单对象 JSON：训练规模/性别比/年代分布/表行数（聚合统计）"},
+      "source": {
+        "kind": "generated",
+        "uri": "scripts/train.py（v2.2.0 训练批，2026-08-06）",
+        "url": null,
+        "owner": "name_marked",
+        "license": "本仓代码产物"
+      },
+      "created_at": "2026-08-06T21:21:00+08:00",
+      "generator": {"command": "python3 scripts/train.py --input <有效数据.txt>", "git": null, "git_dirty": null, "note": "产出 commit 未登记；输入为敏感真值且本机副本已删"},
+      "parent": [{"dataset": "有效数据.txt", "version": null, "sha256": null, "note": "敏感训练真值：不留档/不可再生，处置见 docs/有效数据-格式契约.md"}],
+      "privacy_level": "P2",
+      "privacy_note": "仅聚合统计，无个体姓名",
+      "version": "v2026.12.13-e82fd9fd",
+      "retention_cut": null
+    }
+  ],
+  "excluded": {
+    "sensitive_never_in_git": ["有效数据.txt", "data/holdout.txt"],
+    "ignored_generated": ["namecore/tables/*.csv", "data/samples/*_marked.csv", "data/ref/.cache_givenname.csv"],
+    "note": "生成物单次运行落 runs/<run_id>/manifest.json 台账（见 runs/README.md），不写本清单"
+  }
+}

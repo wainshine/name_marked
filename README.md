@@ -6,6 +6,28 @@
 设计原理、数据血缘、踩坑史见 **[docs/HANDOVER.md](docs/HANDOVER.md)**；版本史见 **[docs/CHANGELOG.md](docs/CHANGELOG.md)**；
 文档地图见 **[docs/README.md](docs/README.md)**，Agent 准则见 **[AGENTS.md](AGENTS.md)**，对外契约见 **[CONTRACTS.md](CONTRACTS.md)**。
 
+## 为什么做
+
+中文姓名在登记数据里高频出现，但大龄/小众名字的属性（性别、出生年代、星座、四季、节气）没有现成可靠来源。
+本仓把"能统计出的属性"做成可复现的算法库：统一训练管线 + 真实 holdout 评估 + 可解释的低置信回退，
+供 name_nlp 训练管线与 NameMoe 产品复用；取代 v1 散落在根目录、指标不可复现的脚本。
+
+## 文档地图
+
+> 唯一文档地图是 [docs/README.md](docs/README.md)；本表只是常用入口摘要。
+
+| 想知道 | 看 |
+|---|---|
+| 是什么 / 怎么跑 | [README.md](README.md)（本文） |
+| 当前状态 / 待办 / 坑 | [docs/HANDOVER.md](docs/HANDOVER.md) |
+| 对外契约（3 张 CSV + 5 个 guesser） | [CONTRACTS.md](CONTRACTS.md) |
+| 版本史 | [docs/CHANGELOG.md](docs/CHANGELOG.md) |
+| Agent 准则（红线/停问/验证） | [AGENTS.md](AGENTS.md) |
+| 数据来源 / 隐私级 / 哈希 | [data/README.md](data/README.md) + [data/MANIFEST.json](data/MANIFEST.json) |
+| 运行台账（训练/评估/导出/批处理） | [runs/README.md](runs/README.md) |
+| 跨仓工单 | [docs/requests/README.md](docs/requests/README.md) |
+| 审计回执 | `audit/review-1213/AUDIT-RECEIPT.md`（本轮）；历史 `audit/r01/` |
+
 ## 快速开始
 
 ### Python API
@@ -72,11 +94,16 @@ name_marked/
 │   ├── README.md                    # 文档地图（唯一位置约定 + 活文档索引）
 │   ├── HANDOVER.md                  # 交接文档（原理/决策/坑/测试体系/编码规范）
 │   ├── CHANGELOG.md                 # 更新记录
-│   └── 有效数据-格式契约.md          # 训练数据格式契约 + 敏感数据处置规则
+│   ├── 有效数据-格式契约.md          # 训练数据格式契约 + 敏感数据处置规则
+│   └── requests/                    # 跨仓工单索引（API-10）
 ├── data/
+│   ├── README.md                    # 数据资产登记（来源/隐私级/哈希/版本）
+│   ├── MANIFEST.json                # 机器可读数据清单（DAT-11）
 │   ├── ref/                         # 姓氏表、标准汉字表、ChineseNames缓存
 │   ├── samples/                     # 测试样本
 │   └── train_stats.json             # 训练统计（规模/分布/表行数）
+├── runs/                            # 运行台账（runs/<run_id>/manifest.json，DAT-11）
+├── audit/                           # 审计回执（历史 r01、本轮 review-1213）
 └── tests/
     ├── test_guessers.py             # 单元测试（unittest）
     └── anchor_check.py              # 锚点自检（产物/契约/接口断言）
@@ -123,6 +150,14 @@ python3 tests/anchor_check.py --skip-missing  # 全新克隆（无 CSV）：缺�
 
 门禁脚本退出码 0 = 本仓完好；干净环境用 `--skip-missing`（缺失 CSV 记 SKIP 并打印原因）。
 测试体系详见 [docs/HANDOVER.md](docs/HANDOVER.md)。
+
+## 已知限制
+
+- **2000s 列是插值估计**，不是真实样本（数据止于 1999）；下游展示须标注，勿当真实分布引用（见 [HANDOVER §3.8](docs/HANDOVER.md)）。
+- 星座/四季/节气与姓名关联极弱：准确率接近随机基线，价值在覆盖率与概率可信（见"功能模块"）。
+- **模型表 CSV 不入库**（仅 pkl 入库）；干净克隆缺契约 CSV 时导出脚本不可用，锚点自检用 `--skip-missing` 记 SKIP（见 [HANDOVER §5](docs/HANDOVER.md)）。
+- 训练真值 `有效数据.txt` 为敏感数据、上游原始输入已丢、**不可再生**；移动硬盘为唯一真源，本机不常驻。
+- pkl 为盲信加载（pickle 可执行代码）：只加载本仓受控分发物，勿加载来路不明的 pkl（见 [HANDOVER §3.5](docs/HANDOVER.md)）。
 
 ## License
 
