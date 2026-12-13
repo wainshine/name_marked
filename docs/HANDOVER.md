@@ -13,7 +13,7 @@
 > W1 批历史提交作者为业主身份、无 AI trailer（GIT-14 不合规，按 GIT-06 不改史，回执 §5 登记）。
 
 - 项目版本：`VERSION`=2.2.4（本轮仅文档/门禁整改，无契约变更，按 VER-07 不升版）。
-- 当前状态：review-1213 自审整改已完成（data 登记 / requests 索引 / 运行台账 / README 九段），回执待提交（`audit/review-1213/AUDIT-RECEIPT.md`）；自审不替代 L2。
+- 当前状态：review-1213 自审整改已完成，回执已提交（`audit/review-1213/AUDIT-RECEIPT.md`），待 L2 复验；自审不替代 L2。
 - 验证入口：`bash scripts/check.sh`；干净环境 `python3 tests/anchor_check.py --skip-missing`。
 
 ### 0.1 待办
@@ -272,4 +272,4 @@ python3 -c "import json; s=json.load(open('data/train_stats.json')); print(s['tr
 
 ## 11. 下一步第一个动作
 
-提交 review-1213 回执（`audit/review-1213/AUDIT-RECEIPT.md`），随后交 L2 复验：重跑回执第 3/6 节命令、抽查 diff，并验证 clean-clone 场景 `--skip-missing` 为 0 FAIL。
+review-1213 回执已提交：交 L2 复验——重跑回执第 3/6 节命令、抽查 diff，并验证 clean-clone 场景 `--skip-missing` 为 0 FAIL；运行台账自下次训练/评估/导出起追加。
