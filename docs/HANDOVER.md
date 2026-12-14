@@ -13,8 +13,9 @@
 > W1 批历史提交作者为业主身份、无 AI trailer（GIT-14 不合规，按 GIT-06 不改史，回执 §5 登记）。
 
 - 项目版本：`VERSION`=2.2.4（本轮仅文档/规则文本整改，无契约变更，按 VER-07 不升版）。
-- 当前状态：review-1214 自审整改已完成，回执已提交（`audit/review-1214/AUDIT-RECEIPT.md`），待 L2 复验；review-1213 回执同为自审、同待 L2 复验；自审不替代 L2。
+- 当前状态：review-1214 自审整改已完成，回执已提交（`audit/review-1214/AUDIT-RECEIPT.md`，整改 `bb2418c`、回执 `017bf12`），待 L2 复验；review-1213 回执同为自审、同待 L2 复验；自审不替代 L2。
 - 验证入口：`bash scripts/check.sh`；干净环境 `python3 tests/anchor_check.py --skip-missing`。
+- 复核记录：`bash scripts/check.sh --full` 39 PASS / 0 SKIP / 0 FAIL；`project_selfcheck --run-tests --history` PASS；`check_handover`/`check_drift`/`check_links`/`check_secrets` 0；详见回执 §6。
 
 ### 0.1 待办
 

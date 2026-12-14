@@ -3,7 +3,7 @@
 > 回执ID：`RCPT-NM-20261214-01`｜对应报告ID：`none`（本轮为自审，无 L2 报告；自审不替代 L2）
 > 审计轮次：`review-1214`｜整改执行：DSH 编码会话（lead，自审/自修/自验）｜回执提交：`2026-12-14`｜复验状态：待复验
 > 整改基线：`audit/review-1213/AUDIT-RECEIPT.md`（上一轮）｜整改起点 HEAD：`9f4d9f91d8a03712e546c75357c43b5aa21ad8fc`
-> 当前 HEAD：`bb2418cde5b676daceecb8f33696c5903e7e6988`（整改提交 `bb2418c`；回执交付 HEAD 见 §6 末行）
+> 整改提交：`bb2418c`（`bb2418cde5b676daceecb8f33696c5903e7e6988`）｜回执提交：`017bf12`｜交付 HEAD：见 §6 末行（提交后以 `git rev-parse HEAD` 为准）
 > 自检：`cd /Users/wainshine/newAI/yiAgent && python3 scripts/project_selfcheck.py --project name_marked --run-tests --history --json` → `result: PASS`（摘要见 §6）
 
 ## 1. 整改总览
@@ -38,7 +38,7 @@
 | SELF-NM-1214-03 | P3 | 轮次指针切到 review-1214：README 回执入口/目录树、`docs/README.md` 审计回执行与活文档索引日期、`docs/HANDOVER.md` 状态快照/基线/待办/§1 表/§11；新增 CHANGELOG review-1214 条目 | `README.md`; `docs/README.md`; `docs/HANDOVER.md`; `docs/CHANGELOG.md` | `bb2418c` | `grep -n "review-1214" README.md docs/README.md docs/HANDOVER.md`；`python3 ../yiAgent/scripts/check_handover.py --root /Users/wainshine/newAI --projects name_marked` | 9 行命中 review-1214 指针；check_handover 不合格 0（✅ name_marked） | 已闭环 |
 | SELF-NM-1214-04 | P3 | `.gitignore` 补凭据与隐私忽略层（`.env`/`.env.*`/密钥/凭据 JSON 等，保留 `.env.example` 例外），消除 GIT-01 警告 | `.gitignore` | `bb2418c` | `git check-ignore -v .env .env.local`；`grep -n "凭据与隐私" .gitignore`；`python3 ../yiAgent/scripts/audit_projects.py --root /Users/wainshine/newAI --projects name_marked --no-write --skip-size` | `.env`/`.env.local` 命中忽略（`.gitignore:14`/`:15`）；凭据段命中（第 13 行）；audit_projects 问题 0 项 | 已闭环 |
 
-**填写规则**：`修改文件`写相对路径，多个用 `;` 分隔；`commit` 为包含该修改的整改提交 `bb2418c`；`复现/验证命令`在仓库根或治理仓根可独立运行；`自检结论`仅取 `已闭环`/`部分完成`/`未整改`。回执本身为下一提交（交付提交）的新增文件，不改变上述代码与文档内容。
+**填写规则**：`修改文件`写相对路径，多个用 `;` 分隔；`commit` 为包含该修改的整改提交 `bb2418c`；`复现/验证命令`在仓库根或治理仓根可独立运行；`自检结论`仅取 `已闭环`/`部分完成`/`未整改`。回执在 `017bf12` 新增、随交付提交刷新，不改变上述整改内容。
 
 ## 3. 逐条证据
 
@@ -179,7 +179,7 @@
 - **边界基线（COD-11）**：`check_boundary --all --baseline registry/boundary-baseline.json` 基线 70 项、新增 0、已修复 0；`name_marked/scripts/export_gender_guess.py:25` 硬编码 name_nlp 路径为既有基线项（HANDOVER §4 坑 6、CONTRACTS §1 已登记），本轮只改文档/规则文本/.gitignore，未改业务代码。
 - **运行台账**：v2.2.0 训练批（2026-08-06，输入 `有效数据.txt`）早于台账机制且输入已删、不可重建；不补录伪造条目（`runs/README.md` §4）。本轮未执行 train/evaluate/export/batch，无新运行需登记。
 - **环境差异**：本机产物齐备，`bash scripts/check.sh --full` 为 39 PASS / 0 SKIP / 0 FAIL；`git archive HEAD` 干净副本为 18 PASS / 12 SKIP / 0 FAIL（SKIP 为契约 CSV 不在场，属预期，见 HANDOVER §5）。
-- **未提交改动**：无（§6 所列验证在 HEAD `bb2418c`、工作区干净时执行；本回执为新增文件，随回执提交交付）。
+- **未提交改动**：无（§6 所列验证在 HEAD `bb2418c`、工作区干净时执行；本回执与 HANDOVER 收尾改动随交付提交，交付 HEAD 见 §6 末行）。
 - **范围外**：治理仓只读，未改/未提交/未 push/tag/未改 registry；`registry/projects.yaml` 的 `last_commit` 等被动索引由治理侧按回执更新。本仓非 fork 且 registry `upstream: []`，`UPSTREAM.yaml` 不适用（API-12）。
 
 ## 6. 验收记录（以治理侧 `reports/CURRENT.md` 与审计台账为准）
