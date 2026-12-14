@@ -5,7 +5,41 @@
 > - **同一天、同一大模块的更新，只允许动补丁位**（v1.0.0 → v1.0.1）
 > - 次版本晋升（v1.0.x → v1.1.0）**仅当用户主动要求**
 > - 主版本晋升（→ v2.0.0）**仅当项目推翻重来**；例外：v1.9.9 用尽才允许 v2.0.0
-> - **git 提交/发版默认由业主本人执行**；本轮 W1 整改经业主显式授权由编码会话按批提交（不 push、不建/切分支、不改历史），发版仍只由业主签字
+> - **git 提交/发版**：AI 提交身份按 yiAgent GIT-14（作者 `yiAgent`，body 带 `AI-Harness:`/`AI-Model:` trailer）；本地 `add`/`commit` 允许，只禁 `pull`/`push`/`reset`/`checkout`/改历史（D-032/GIT-08）；不要求 GitHub CLI，pull 不是 commit 前置；发版/tag 仍只由业主签字
+
+## 未发版（review-1214 存量项目自审整改，2026-12-14）
+
+### 为什么改
+
+yiAgent review-1214 存量项目自审：按 B 档文档包 / GIT-14 / D-032 / D-031 / GIT-01 / SEC-03 / DAT-11 / API-10 逐项核对，
+发现 Git 规则文本仍写“提交/发版默认由业主本人执行”、`AGENTS.md` 交付自检仍用旧回执路径 `audit/r<NN>/`、
+README/文档地图/HANDOVER 的“本轮”仍指向 review-1213、`.gitignore` 缺凭据/隐私忽略层（GIT-01 警告）。
+P0/P1=0；本轮只改文档、规则文本与忽略配置，
+不改业务代码与数据，版本保持 2.2.4（VER-07：无五类对外契约变更，不升位）。
+
+### 改了什么
+
+- **Git 规则文本（GIT-14/D-032）**：`AGENTS.md` §2.5 补 Git 边界完整口径（只禁 `pull`/`push`/`reset`/`checkout`/改历史；本地 `add`/`commit` 允许；作者 `yiAgent` + trailers；pull 不是 commit 前置）；`docs/HANDOVER.md` §6 与本文头部规则同步。
+- **回执路径（D-031/§14.3.1）**：`AGENTS.md` §5 自检路径 `audit/r<NN>/` → `audit/<轮次>/`（本轮 `audit/review-1214/`，历史 `audit/rNN/` 不覆盖）。
+- **轮次指针（DOC-03/DOC-07）**：`README.md` 审计回执入口与目录树、`docs/README.md` 文档地图审计回执行更新到 review-1214；HANDOVER 状态快照/基线/待办/下一步切到 review-1214。
+- **凭据忽略（GIT-01）**：`.gitignore` 补 `.env`/密钥/凭据 JSON 等凭据与隐私忽略段（保留 `.env.example` 例外）。
+- **回执**：新增 `audit/review-1214/AUDIT-RECEIPT.md`（SELF-NM-1214-01..04，问题ID/文件/commit/命令/输出/未闭环）。
+
+### 新契约是什么
+
+无产物/格式变更：3 张契约 CSV 与 5 个 `guess_*` 函数签名未动（INV-1~INV-10 不变）；
+本轮只改项目规则文本、文档轮次指针与回执。
+
+### 什么操作会破坏它
+
+- 改回“git 提交默认由业主执行/编码会话不得本地 commit”的旧口径（违反 GIT-14/D-032）。
+- 把回执写到 `audit/rNN/` 或覆盖历史 `audit/review-1213/`、`audit/r01/`（AUD-12/D-031）。
+- 改动 `data/` 入库文件不同步 `data/MANIFEST.json`（DAT-11）；把生成物/敏感数据入库（SEC-01）。
+
+### 对端仓库条目引用
+
+name_nlp `docs/CONTRACTS.md` §1（I1-I3）+ 注 3（三表消费口径，2026-10-12 已对账）；本轮无契约变更，无需重签。
+回执：`audit/review-1214/AUDIT-RECEIPT.md`（自审，不替代 L2）。
 
 ## 未发版（review-1213 存量项目自审整改，2026-12-13）
 

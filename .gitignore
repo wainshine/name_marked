@@ -9,3 +9,23 @@ data/holdout.txt
 data/有效数据.txt
 **/有效数据*.txt
 namecore/tables/*.csv
+
+# 凭据与隐私（GIT-01 第⑥层）：凭据永不入 git；示例文件可入库
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+credential*.json
+secrets*.json
+secret*.yaml
+*token*.json
+sign_auth.json
+auth.json
+config.local.*
+*.local.json

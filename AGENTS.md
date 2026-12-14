@@ -1,6 +1,6 @@
 # AGENTS.md — name_marked Agent 准则
 
-> 文档ID：NM-AGT-001｜状态：生效 v1.0｜归属：主会话｜生效：2026-12-01｜适用范围：任何 Agent 在本仓工作，开工前先读完本文件。
+> 文档ID：NM-AGT-001｜状态：生效 v1.1｜归属：主会话｜生效：2026-12-14｜适用范围：任何 Agent 在本仓工作，开工前先读完本文件。
 
 ## 0. 你所在的位置
 
@@ -19,7 +19,7 @@
 2. **不伪造证据**：写“已验证”必须附命令与真实输出；没跑就写“未验证”。
 3. **不扩大写范围**：只改任务声明内文件；范围外问题写进回执，不顺手修。
 4. **契约只增不改**：列名/列序/编码/小数位/键集关系变更 = 破坏性变更，先工单 + 下游签收。
-5. 禁止 `git push --force`、`git reset --hard`、重写历史；除任务明确授权不得建/切分支或 push。
+5. **Git 边界（GIT-14/D-032）**：只禁 `pull`/`push`/`reset`/`checkout`/改历史；本地 `add`/`commit` 允许（作者 `yiAgent`，body 带 `AI-Harness:`/`AI-Model:` trailer）；不要求 GitHub CLI，GitHub Desktop 可用；pull 不是 commit 前置；除任务明确授权不得建/切分支；发版/tag 仍只由业主签字。
 6. 模型表 CSV 不入库（仅 pkl 入库）；不得把 `namecore/tables/*.csv`、`data/holdout.txt` 加入暂存区。
 
 ## 3. 停问条件（只这 5 类）
@@ -37,4 +37,4 @@ python3 tests/anchor_check.py --skip-missing # 干净克隆（无 CSV）缺失�
 
 ## 5. 交付前自检
 
-`git status --porcelain` 为空且改动只在写范围；`bash scripts/check.sh` 退出码 0；[docs/CHANGELOG.md](docs/CHANGELOG.md) 已留痕；有审计轮次时 `audit/r<NN>/AUDIT-RECEIPT.md` 已写（问题ID/commit/命令/输出齐全）。
+`git status --porcelain` 为空且改动只在写范围；`bash scripts/check.sh` 退出码 0；[docs/CHANGELOG.md](docs/CHANGELOG.md) 已留痕；有审计轮次时 `audit/<轮次>/AUDIT-RECEIPT.md` 已写（本轮 `audit/review-1214/`；历史 `audit/rNN/` 不覆盖；问题ID/commit/命令/输出齐全）。

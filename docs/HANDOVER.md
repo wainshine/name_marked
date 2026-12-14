@@ -1,24 +1,24 @@
 # name_marked 交接文档（HANDOVER）
 
-> 文档ID：NM-HOD-001｜状态：生效 v1.1｜归属：主会话｜生效：2026-12-01
+> 文档ID：NM-HOD-001｜状态：生效 v1.2｜归属：主会话｜生效：2026-12-14
 > 给接手者：这篇讲“为什么”，用法看 [README.md](../README.md)，版本史看 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 0. 状态快照
 
-> session_type：存量项目自审整改（review-1213）｜goal：按 yiAgent 规范自审→自修→自验并交付 `audit/review-1213/AUDIT-RECEIPT.md`
-> writer/until：DSH 编码会话（lead） / 2026-12-13｜audit_round：review-1213｜audit_baseline：`4f4516f5f1e38b51b25d8aaf9a97668101c4cf59`
+> session_type：存量项目自审整改（review-1214）｜goal：按 yiAgent 规范自审→自修→自验并交付 `audit/review-1214/AUDIT-RECEIPT.md`
+> writer/until：DSH 编码会话（lead） / 2026-12-14｜audit_round：review-1214｜audit_baseline：`9f4d9f91d8a03712e546c75357c43b5aa21ad8fc`
 > known_gaps：三张契约 CSV 不入库，干净克隆须 `--skip-missing`；`export_gender_guess.py` 硬编码 name_nlp 路径（§4 坑 6）；
 > 历史 v2.2.0 训练运行无台账且输入已删、不可重建（`runs/README.md` 登记，自 2026-12-13 起新运行必记）；
 > `data/ref/nameb.txt`、`data/samples/明代进士人名1.2w.txt` 来源 URL 未登记（内容已核为公开姓氏/历史人名，无个人信息，`data/README.md` §5）；
 > W1 批历史提交作者为业主身份、无 AI trailer（GIT-14 不合规，按 GIT-06 不改史，回执 §5 登记）。
 
-- 项目版本：`VERSION`=2.2.4（本轮仅文档/门禁整改，无契约变更，按 VER-07 不升版）。
-- 当前状态：review-1213 自审整改已完成，回执已提交（`audit/review-1213/AUDIT-RECEIPT.md`），待 L2 复验；自审不替代 L2。
+- 项目版本：`VERSION`=2.2.4（本轮仅文档/规则文本整改，无契约变更，按 VER-07 不升版）。
+- 当前状态：review-1214 自审整改已完成，回执已提交（`audit/review-1214/AUDIT-RECEIPT.md`），待 L2 复验；review-1213 回执同为自审、同待 L2 复验；自审不替代 L2。
 - 验证入口：`bash scripts/check.sh`；干净环境 `python3 tests/anchor_check.py --skip-missing`。
 
 ### 0.1 待办
 
-- review-1213 回执待 L2 复验：按回执第 6 节重跑命令并抽查 diff。
+- review-1214 回执待 L2 复验：按回执第 6 节重跑命令并抽查 diff（review-1213 回执同待复验）。
 - 2026-12-13 起训练/评估/导出/批处理必须写 `runs/{run_id}/manifest.json`（DAT-11）；v2.2.0 历史训练批不可重建、不补录。
 - `data/ref/nameb.txt`、`data/samples/明代进士人名1.2w.txt` 上游来源 URL 待追溯登记（P3，`data/README.md` §5）。
 - P1 2010s+ 真实数据源 → 重训替换 2000s 插值列（阻塞：需新数据源，§8）。
@@ -40,6 +40,7 @@
 | v2.2.4 | 2026-10-12 | 跨仓对账登记（name_nlp 同步单 §三）+ 4 条隐含口径成文（§9 第 10-13 条）+ `export_gender_guess.py` 关系自证 + 锚点值改指 anchor_check | docs/CHANGELOG.md v2.2.4 |
 | 未发版 | 2026-12-01 | W1 文档与门禁整改（P1/P2/P3 清项；无契约变更，不升版） | `audit/r01/AUDIT-RECEIPT.md` |
 | 未发版 | 2026-12-13 | review-1213 存量项目自审整改（data 登记 + requests 索引 + 运行台账 + README 九段；无契约变更，不升版） | `audit/review-1213/AUDIT-RECEIPT.md`（自审，不替代 L2） |
+| 未发版 | 2026-12-14 | review-1214 存量项目自审整改（Git 规则文本对齐 GIT-14/D-032 + 回执路径/轮次登记；无契约变更，不升版） | `audit/review-1214/AUDIT-RECEIPT.md`（自审，不替代 L2） |
 
 关键背景：训练真值 `有效数据.txt` 为敏感个人数据，上游 yiname 的原始输入已丢失、**不可再生**；移动硬盘为唯一真源，本机不常驻（契约见 [有效数据-格式契约.md](有效数据-格式契约.md)）。
 
@@ -206,7 +207,7 @@ python3 ../yiAgent/scripts/check_drift.py --projects name_marked                
 - 改**契约文件**（3 个对外契约任一）：先经 name_nlp `docs/requests/` 机制通知 → 改完过 `scripts/check.sh` → CHANGELOG 五要素留痕
 - name_nlp **NameC 修正表重建后**：必须重跑 `export_gender_guess.py`
 - 改训练逻辑：重训 → `evaluate.py` 对账基线（§5）→ 更新 train_stats.json
-- **git 提交/发版默认由业主本人执行**；本轮 W1 整改经业主显式授权由编码会话按批提交（不 push、不建/切分支、不改历史），发版仍只由业主签字
+- **git 提交/发版**：AI 提交身份按 yiAgent GIT-14（作者 `yiAgent`，body 带 `AI-Harness:`/`AI-Model:` trailer）；本地 `add`/`commit` 允许，只禁 `pull`/`push`/`reset`/`checkout`/改历史（D-032/GIT-08）；不要求 GitHub CLI，pull 不是 commit 前置；发版/tag 仍只由业主签字
 
 ## 7. 审计原则（四仓统一文本，原文收录）
 
@@ -272,4 +273,4 @@ python3 -c "import json; s=json.load(open('data/train_stats.json')); print(s['tr
 
 ## 11. 下一步第一个动作
 
-review-1213 回执已提交：交 L2 复验——重跑回执第 3/6 节命令、抽查 diff，并验证 clean-clone 场景 `--skip-missing` 为 0 FAIL；运行台账自下次训练/评估/导出起追加。
+review-1214 回执已提交：交 L2 复验——重跑回执第 3/6 节命令、抽查 diff，并验证 clean-clone 场景 `--skip-missing` 为 0 FAIL；运行台账自下次训练/评估/导出起追加。

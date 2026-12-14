@@ -1,6 +1,6 @@
 # name_marked 文档地图
 
-> 文档ID：NM-DOC-001｜状态：生效 v1.1｜归属：主会话｜生效：2026-12-13
+> 文档ID：NM-DOC-001｜状态：生效 v1.2｜归属：主会话｜生效：2026-12-14
 > 用途：回答“某类文档放哪、谁维护、何时更新”；新文档先登记本表再创建。
 > 关联：[README](../README.md)、[AGENTS](../AGENTS.md)、[CONTRACTS](../CONTRACTS.md)、[HANDOVER](HANDOVER.md)
 
@@ -17,7 +17,7 @@
 | 数据资产登记（来源/隐私级/哈希） | `data/README.md` + `data/MANIFEST.json` | 主会话 | 数据增删或属性变化 | `check_drift.py`（DAT-11）+ 审计抽查 |
 | 运行台账（训练/评估/导出/批处理） | `runs/<run_id>/manifest.json` | 主会话 | 每次运行后 | `check_drift.py`（DAT-11）+ 审计抽查 |
 | 跨仓工单（发起/回执） | `docs/requests/<YYYYMMDD>-<topic>.md`（索引 `docs/requests/README.md`） | 主会话 | 跨仓需求/契约变更 | 审计抽查（API-10） |
-| 审计回执 | `audit/<轮次>/AUDIT-RECEIPT.md`（历史 `audit/rNN/`；存量治理轮次 `audit/review-1213/`） | 编码会话 | 每轮整改后 | 审计方复验 |
+| 审计回执 | `audit/<轮次>/AUDIT-RECEIPT.md`（历史 `audit/rNN/`；存量治理轮次 `audit/review-1213/`、`audit/review-1214/`） | 编码会话 | 每轮整改后 | 审计方复验 |
 | 门禁入口 | `scripts/check.sh` | 主会话 | 测试/锚点命令变化 | 自跑 |
 | 一次性草稿 | `work/` 或 `/tmp`（不入 git） | 编码会话 | 随时 | `.gitignore` 是否覆盖 |
 | 待分类（新类型） | 在本表临时登记，主会话裁决后再定唯一位置 | 主会话 | 出现新文档类型时 | 审计抽查 |
@@ -28,8 +28,8 @@
 
 | # | 文档 | 路径 | 状态 | 最后更新 | 负责人 | 说明 |
 |---|---|---|---|---|---|---|
-| 1 | 交接文档 | `docs/HANDOVER.md` | 生效 | 2026-12-13 | 主会话 | 来龙去脉、设计决策、坑、验证命令、下一步 |
-| 2 | 变更记录 | `docs/CHANGELOG.md` | 生效 | 2026-12-13 | 主会话 | 版本史；未发版整改条目也在此登记 |
+| 1 | 交接文档 | `docs/HANDOVER.md` | 生效 | 2026-12-14 | 主会话 | 来龙去脉、设计决策、坑、验证命令、下一步 |
+| 2 | 变更记录 | `docs/CHANGELOG.md` | 生效 | 2026-12-14 | 主会话 | 版本史；未发版整改条目也在此登记 |
 | 3 | 训练数据格式契约 | `docs/有效数据-格式契约.md` | 生效 | 2026-12-01 | 主会话 | 编码位定义 + 敏感数据处置规则 |
 | 4 | 跨仓工单索引 | `docs/requests/README.md` | 生效 | 2026-12-13 | 主会话 | 现行/历史工单与状态（API-10） |
 

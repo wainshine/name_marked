@@ -26,7 +26,7 @@
 | 数据来源 / 隐私级 / 哈希 | [data/README.md](data/README.md) + [data/MANIFEST.json](data/MANIFEST.json) |
 | 运行台账（训练/评估/导出/批处理） | [runs/README.md](runs/README.md) |
 | 跨仓工单 | [docs/requests/README.md](docs/requests/README.md) |
-| 审计回执 | `audit/review-1213/AUDIT-RECEIPT.md`（本轮）；历史 `audit/r01/` |
+| 审计回执 | `audit/review-1214/AUDIT-RECEIPT.md`（本轮）；历史 `audit/review-1213/`、`audit/r01/` |
 
 ## 快速开始
 
@@ -103,7 +103,7 @@ name_marked/
 │   ├── samples/                     # 测试样本
 │   └── train_stats.json             # 训练统计（规模/分布/表行数）
 ├── runs/                            # 运行台账（runs/<run_id>/manifest.json，DAT-11）
-├── audit/                           # 审计回执（历史 r01、本轮 review-1213）
+├── audit/                           # 审计回执（历史 r01、review-1213；本轮 review-1214）
 └── tests/
     ├── test_guessers.py             # 单元测试（unittest）
     └── anchor_check.py              # 锚点自检（产物/契约/接口断言）
