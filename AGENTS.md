@@ -1,6 +1,6 @@
 # AGENTS.md — name_marked Agent 准则
 
-> 文档ID：NM-AGT-001｜状态：生效 v1.1｜归属：主会话｜生效：2026-12-14｜适用范围：任何 Agent 在本仓工作，开工前先读完本文件。
+> 文档ID：NM-AGT-001｜状态：生效 v1.2｜归属：主会话｜生效：2026-12-18｜适用范围：任何 Agent 在本仓工作，开工前先读完本文件。
 
 ## 0. 你所在的位置
 
@@ -37,4 +37,4 @@ python3 tests/anchor_check.py --skip-missing # 干净克隆（无 CSV）缺失�
 
 ## 5. 交付前自检
 
-`git status --porcelain` 为空且改动只在写范围；`bash scripts/check.sh` 退出码 0；[docs/CHANGELOG.md](docs/CHANGELOG.md) 已留痕；有审计轮次时 `audit/<轮次>/AUDIT-RECEIPT.md` 已写（本轮 `audit/review-1214/`；历史 `audit/rNN/` 不覆盖；问题ID/commit/命令/输出齐全）。
+`git status --porcelain` 为空且改动只在写范围；`bash scripts/check.sh` 退出码 0；[docs/CHANGELOG.md](docs/CHANGELOG.md) 已留痕；有审计轮次时 `audit/<轮次>/AUDIT-RECEIPT.md` 已写（本轮 `audit/review-1218/`；历史 `audit/rNN/`、`audit/review-1213/`、`audit/review-1214/` 不覆盖，确需更正另写勘误；问题ID/commit/命令/输出齐全）；引用 git 身份输出（姓名/邮箱）前必须按 SEC-01 脱敏。

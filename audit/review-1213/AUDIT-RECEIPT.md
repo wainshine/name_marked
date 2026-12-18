@@ -143,7 +143,7 @@
 
 ```text
 命令：git log --all --format='%an <%ae>' | sort | uniq -c
-输出：16 云飞 <wainshine@hotmail.com>（本轮前全部提交）
+输出：16 【已脱敏】 <【已脱敏邮箱】>（本轮前全部提交；2026-12-18 按 SEC-01/D-035 脱敏，见 ERRATUM-20261218.md）
 命令：git log --all --format='%B' | grep -c 'AI-Harness'
 输出：0（本轮前）
 依据：docs/CHANGELOG.md W1 条目记载"本轮 W1 整改经业主显式授权由编码会话按批提交"，

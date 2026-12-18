@@ -24,6 +24,8 @@ credentials*.json
 credential*.json
 secrets*.json
 secret*.yaml
+# 例外：SEC-01 历史扫描例外登记（非凭据；只登记业主已接受的历史命中，见 docs/04 与 D-035）
+!registry/secrets-history-allowlist.yaml
 *token*.json
 sign_auth.json
 auth.json

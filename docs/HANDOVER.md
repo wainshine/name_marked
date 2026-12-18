@@ -1,25 +1,26 @@
 # name_marked 交接文档（HANDOVER）
 
-> 文档ID：NM-HOD-001｜状态：生效 v1.2｜归属：主会话｜生效：2026-12-14
+> 文档ID：NM-HOD-001｜状态：生效 v1.3｜归属：主会话｜生效：2026-12-18
 > 给接手者：这篇讲“为什么”，用法看 [README.md](../README.md)，版本史看 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 0. 状态快照
 
-> session_type：存量项目自审整改（review-1214）｜goal：按 yiAgent 规范自审→自修→自验并交付 `audit/review-1214/AUDIT-RECEIPT.md`
-> writer/until：DSH 编码会话（lead） / 2026-12-14｜audit_round：review-1214｜audit_baseline：`9f4d9f91d8a03712e546c75357c43b5aa21ad8fc`
+> session_type：存量项目自审整改（review-1218）｜goal：按 yiAgent 规范自审→自修→自验并交付 `audit/review-1218/AUDIT-RECEIPT.md`
+> writer/until：DSH 编码会话（lead） / 2026-12-18｜audit_round：review-1218｜audit_baseline：`77a39661ceb0b9419883d9bae09ef4ae6b5e4175`
 > known_gaps：三张契约 CSV 不入库，干净克隆须 `--skip-missing`；`export_gender_guess.py` 硬编码 name_nlp 路径（§4 坑 6）；
 > 历史 v2.2.0 训练运行无台账且输入已删、不可重建（`runs/README.md` 登记，自 2026-12-13 起新运行必记）；
 > `data/ref/nameb.txt`、`data/samples/明代进士人名1.2w.txt` 来源 URL 未登记（内容已核为公开姓氏/历史人名，无个人信息，`data/README.md` §5）；
-> W1 批历史提交作者为业主身份、无 AI trailer（GIT-14 不合规，按 GIT-06 不改史，回执 §5 登记）。
+> W1 批历史提交作者为业主身份、无 AI trailer（GIT-14 不合规，按 GIT-06 不改史，回执 §5 登记）；
+> review-1213 回执第 146 行曾含业主姓名/邮箱（review-1218 当前树已脱敏；历史不改，业主 2026-12-18 D-035 已接受历史风险，`registry/secrets-history-allowlist.yaml` 登记）。
 
-- 项目版本：`VERSION`=2.2.4（本轮仅文档/规则文本整改，无契约变更，按 VER-07 不升版）。
-- 当前状态：review-1214 自审整改已完成，回执已提交（`audit/review-1214/AUDIT-RECEIPT.md`，整改 `bb2418c`、回执 `017bf12`），待 L2 复验；review-1213 回执同为自审、同待 L2 复验；自审不替代 L2。
+- 项目版本：`VERSION`=2.2.4（本轮仅文档/隐私脱敏/规则文本整改，无契约变更，按 VER-07 不升版）。
+- 当前状态：review-1218 自审整改已完成，回执已提交（`audit/review-1218/AUDIT-RECEIPT.md`），待 L2 复验；review-1214、review-1213 回执同为自审、同待 L2 复验；自审不替代 L2。
 - 验证入口：`bash scripts/check.sh`；干净环境 `python3 tests/anchor_check.py --skip-missing`。
 - 复核记录：`bash scripts/check.sh --full` 39 PASS / 0 SKIP / 0 FAIL；`project_selfcheck --run-tests --history` PASS；`check_handover`/`check_drift`/`check_links`/`check_secrets` 0；详见回执 §6。
 
 ### 0.1 待办
 
-- review-1214 回执待 L2 复验：按回执第 6 节重跑命令并抽查 diff（review-1213 回执同待复验）。
+- review-1218 回执待 L2 复验：按回执第 6 节重跑命令并抽查 diff（review-1214、review-1213 回执同待复验）。
 - 2026-12-13 起训练/评估/导出/批处理必须写 `runs/{run_id}/manifest.json`（DAT-11）；v2.2.0 历史训练批不可重建、不补录。
 - `data/ref/nameb.txt`、`data/samples/明代进士人名1.2w.txt` 上游来源 URL 待追溯登记（P3，`data/README.md` §5）。
 - P1 2010s+ 真实数据源 → 重训替换 2000s 插值列（阻塞：需新数据源，§8）。
@@ -42,6 +43,7 @@
 | 未发版 | 2026-12-01 | W1 文档与门禁整改（P1/P2/P3 清项；无契约变更，不升版） | `audit/r01/AUDIT-RECEIPT.md` |
 | 未发版 | 2026-12-13 | review-1213 存量项目自审整改（data 登记 + requests 索引 + 运行台账 + README 九段；无契约变更，不升版） | `audit/review-1213/AUDIT-RECEIPT.md`（自审，不替代 L2） |
 | 未发版 | 2026-12-14 | review-1214 存量项目自审整改（Git 规则文本对齐 GIT-14/D-032 + 回执路径/轮次登记；无契约变更，不升版） | `audit/review-1214/AUDIT-RECEIPT.md`（自审，不替代 L2） |
+| 未发版 | 2026-12-18 | review-1218 存量项目自审整改（review-1213 回执 PII 当前树脱敏 + 勘误 + D-035 历史扫描例外登记 + 轮次同步；无契约变更，不升版） | `audit/review-1218/AUDIT-RECEIPT.md`（自审，不替代 L2） |
 
 关键背景：训练真值 `有效数据.txt` 为敏感个人数据，上游 yiname 的原始输入已丢失、**不可再生**；移动硬盘为唯一真源，本机不常驻（契约见 [有效数据-格式契约.md](有效数据-格式契约.md)）。
 
@@ -135,6 +137,7 @@ holdout.txt 是同类衍生物，评估后即删（2026-08-30 已删现存副本
 9. **评估集不常驻**：evaluate.py 需要先重训生成 holdout；别惊讶于"评估集不存在"报错，这是设计
 10. **3 字名/4 字以上名**：训练数据无 3 字名（§3.3）；4 字以上名 pos_keys 返回空 → 输出"未知"（少数民族名，设计如此）
 11. **train_stats 字段名误导**：`unique_given_names` 实为"频次≥10 的人名数"（恰等于 `*_name` 表行数），非全量唯一人名数——后者在 pass2 前已释放未登记。字段名为历史遗留，无消费方（anchor_check 只读 `table_rows`），改名收益低于留痕成本，特此说明
+12. **git 身份输出必须脱敏**：引用 `git log --format` 的身份输出（作者名 + 邮箱）时按 SEC-01 脱敏（review-1213 回执第 146 行事故，review-1218 已脱敏并另写勘误）；2026-12-18 起 `check_secrets` 会检出邮箱/姓名-邮箱身份映射。
 
 ## 5. 验证命令与测试体系
 
@@ -274,4 +277,4 @@ python3 -c "import json; s=json.load(open('data/train_stats.json')); print(s['tr
 
 ## 11. 下一步第一个动作
 
-review-1214 回执已提交：交 L2 复验——重跑回执第 3/6 节命令、抽查 diff，并验证 clean-clone 场景 `--skip-missing` 为 0 FAIL；运行台账自下次训练/评估/导出起追加。
+review-1218 回执已提交：交 L2 复验——重跑回执第 3/6 节命令、抽查 diff，并验证 clean-clone 场景 `--skip-missing` 为 0 FAIL；运行台账自下次训练/评估/导出起追加。

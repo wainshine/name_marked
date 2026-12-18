@@ -7,6 +7,47 @@
 > - 主版本晋升（→ v2.0.0）**仅当项目推翻重来**；例外：v1.9.9 用尽才允许 v2.0.0
 > - **git 提交/发版**：AI 提交身份按 yiAgent GIT-14（作者 `yiAgent`，body 带 `AI-Harness:`/`AI-Model:` trailer）；本地 `add`/`commit` 允许，只禁 `pull`/`push`/`reset`/`checkout`/改历史（D-032/GIT-08）；不要求 GitHub CLI，pull 不是 commit 前置；发版/tag 仍只由业主签字
 
+## 未发版（review-1218 存量项目自审整改，2026-12-18）
+
+### 为什么改
+
+yiAgent review-1218 存量项目自审：治理仓 2026-12-18 版 `check_secrets.py` 新增邮箱地址/姓名-邮箱身份映射检测后，
+`project_selfcheck --project name_marked` 基线 FAIL——`audit/review-1213/AUDIT-RECEIPT.md:146` 引用了
+`git log --format` 的真实身份输出（作者名 + 邮箱），含业主真实姓名与个人邮箱（SEC-01 HIGH×2；`--history`
+另报历史提交命中 2 条）。另按治理仓 `docs/14-项目注册与接入.md` §14.3.1 步骤 6，本轮 `review-1218`
+需同步进 `AGENTS`/`README`/`docs/README`/`HANDOVER`。P0=1（当前树 PII）、P2×3、P3×2；无业务代码/契约变更，
+版本保持 2.2.4（VER-07）。
+
+### 改了什么
+
+- **P0 隐私脱敏（SEC-01/D-035）**：当前树对 `audit/review-1213/AUDIT-RECEIPT.md` 第 146 行做最小脱敏
+  （真实姓名/邮箱 → `【已脱敏】 <【已脱敏邮箱】>`）；新增 `audit/review-1213/ERRATUM-20261218.md` 勘误，
+  不改原结论、不覆盖原回执、不重写历史。
+- **历史命中登记**：新增 `registry/secrets-history-allowlist.yaml`，按业主 2026-12-18 决策 D-035
+  （接受本人姓名/邮箱的历史公开风险；当前树已脱敏、历史不重写）登记 `9f4d9f9` 的 1 个文件/2 条历史
+  SEC-01 finding；仅豁免历史扫描，不豁免当前树。`.gitignore` 的 `secret*.yaml` 会误伤该文件，补
+  `!registry/secrets-history-allowlist.yaml` 负向例外（`.env`/密钥等凭据忽略层保留）。
+- **轮次同步（docs/14 §14.3.1 步骤 6）**：`AGENTS.md` §5、`README.md` 回执入口/目录树、`docs/README.md`
+  回执与勘误/例外登记位置、`docs/HANDOVER.md` 状态快照/基线/待办/§1 表/§4 坑/§11 更新到 review-1218。
+- **回执**：新增 `audit/review-1218/AUDIT-RECEIPT.md`（SELF-NM-1218-01..06，问题ID/文件/commit/命令/输出/未闭环）。
+
+### 新契约是什么
+
+无产物/格式变更：3 张契约 CSV 与 5 个 `guess_*` 函数签名未动（INV-1~INV-10 不变）；本轮只改历史回执脱敏、
+勘误、历史扫描例外登记与轮次文档。
+
+### 什么操作会破坏它
+
+- 在回执/文档中引用 `git log --format` 的真实身份输出而不脱敏（SEC-01；`check_secrets` 会拦当前树）。
+- 重写历史或删除 review-1213 回执（GIT-06/AUD-25/AUD-12）；本地 allowlist 不得用于当前树扫描或未列入的历史命中。
+- 把回执写到 `audit/rNN/` 或覆盖历史 `audit/review-1213/`、`audit/review-1214/`（AUD-12/D-031）。
+- 改动 `data/` 入库文件不同步 `data/MANIFEST.json`（DAT-11）。
+
+### 对端仓库条目引用
+
+name_nlp `docs/CONTRACTS.md` §1（I1-I3）+ 注 3（三表消费口径，2026-10-12 已对账）；本轮无契约变更，无需重签。
+回执：`audit/review-1218/AUDIT-RECEIPT.md`（自审，不替代 L2）。
+
 ## 未发版（review-1214 存量项目自审整改，2026-12-14）
 
 ### 为什么改
