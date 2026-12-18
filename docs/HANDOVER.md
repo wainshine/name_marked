@@ -14,7 +14,7 @@
 > review-1213 回执第 146 行曾含业主姓名/邮箱（review-1218 当前树已脱敏；历史不改，业主 2026-12-18 D-035 已接受历史风险，`registry/secrets-history-allowlist.yaml` 登记）。
 
 - 项目版本：`VERSION`=2.2.4（本轮仅文档/隐私脱敏/规则文本整改，无契约变更，按 VER-07 不升版）。
-- 当前状态：review-1218 自审整改已完成，回执已提交（`audit/review-1218/AUDIT-RECEIPT.md`），待 L2 复验；review-1214、review-1213 回执同为自审、同待 L2 复验；自审不替代 L2。
+- 当前状态：review-1218 自审整改已完成，回执已提交（`audit/review-1218/AUDIT-RECEIPT.md`，整改 `088f86b`、回执 `dd1a0a4`），待 L2 复验；review-1214、review-1213 回执同为自审、同待 L2 复验；自审不替代 L2。
 - 验证入口：`bash scripts/check.sh`；干净环境 `python3 tests/anchor_check.py --skip-missing`。
 - 复核记录：`bash scripts/check.sh --full` 39 PASS / 0 SKIP / 0 FAIL；`project_selfcheck --run-tests --history` PASS；`check_handover`/`check_drift`/`check_links`/`check_secrets` 0；详见回执 §6。
 

@@ -3,7 +3,7 @@
 > 回执ID：`RCPT-NM-20261218-01`｜对应报告ID：`none`（本轮为自审，无 L2 报告；自审不替代 L2）
 > 审计轮次：`review-1218`｜整改执行：DSH 编码会话（lead，自审/自修/自验）｜回执提交：`2026-12-18`｜复验状态：待复验
 > 整改基线：`audit/review-1214/AUDIT-RECEIPT.md`（上一轮）｜整改起点 HEAD：`77a39661ceb0b9419883d9bae09ef4ae6b5e4175`
-> 整改提交：`088f86b4b8846982abd32c08449faba8a59e355e`（`088f86b`）｜交付 HEAD：见 §6 末行（提交后以 `git rev-parse HEAD` 为准）
+> 整改提交：`088f86b4b8846982abd32c08449faba8a59e355e`（`088f86b`）｜回执提交：`dd1a0a4`｜交付 HEAD：见 §6 末行（提交后以 `git rev-parse HEAD` 为准）
 > 自检：在 `/Users/wainshine/newAI/name_marked` 执行 `python3 ../yiAgent/scripts/project_selfcheck.py --project name_marked --repo "$PWD" --json` → `result: PASS`（摘要见 §6）
 
 ## 1. 整改总览
@@ -54,6 +54,8 @@
 | SELF-NM-1218-04 | P2 | `.gitignore` 的 `secret*.yaml` 误伤 `registry/secrets-history-allowlist.yaml`；加负向例外 `!registry/secrets-history-allowlist.yaml`，凭据忽略层保留 | `.gitignore` | `088f86b` | `git check-ignore -v .env .env.local`；`git ls-files registry/secrets-history-allowlist.yaml`；`git show --stat --oneline 088f86b` | `.env`/`.env.local` 仍命中 `.gitignore:14/15`；allowlist 已入库（`088f86b` 9 文件之一） | 已闭环 |
 | SELF-NM-1218-05 | P3 | `docs/README.md` 唯一位置约定补“审计回执勘误”“历史隐私扫描例外（SEC-01）”，活文档索引日期更新到 2026-12-18 | `docs/README.md` | `088f86b` | `grep -n "ERRATUM\|secrets-history-allowlist" docs/README.md` | 第 21–22 行新增两类位置约定；文档元数据 v1.3 / 2026-12-18 | 已闭环 |
 | SELF-NM-1218-06 | P3 | HANDOVER §4 坑清单补第 12 条“git 身份输出必须脱敏”，AGENTS §5 同步该纪律；并将 `git log --format` 占位符写法改写，避免 check_handover 误报 | `docs/HANDOVER.md`; `AGENTS.md` | `088f86b` | `grep -n "git 身份输出必须脱敏" docs/HANDOVER.md`；`python3 ../yiAgent/scripts/check_handover.py --root /Users/wainshine/newAI --projects name_marked` | 第 140 行命中；不再有 `<…>` 模板占位符警告；check_handover 不合格 0 | 已闭环 |
+
+**填写规则**：`修改文件`写相对路径，多个用 `;` 分隔；`commit` 为包含该修改的整改提交 `088f86b`；`复现/验证命令`在仓库根或治理仓根可独立运行；`自检结论`仅取 `已闭环`/`部分完成`/`未整改`。回执在 `dd1a0a4` 新增、随交付提交刷新，不改变上述整改内容。
 
 ## 3. 逐条证据
 
@@ -234,6 +236,7 @@
 - **历史隐私**：`audit/review-1213/AUDIT-RECEIPT.md` 原文含业主姓名/邮箱的提交 `9f4d9f9` 仍在 git 历史（按 GIT-06/AUD-25 不重写）；当前树已脱敏并有勘误 `audit/review-1213/ERRATUM-20261218.md`；本仓 allowlist 引用 D-035，至 2027-12-31 失效（过期按 fail-closed）。`audit/review-1214/AUDIT-RECEIPT.md` 的“check_secrets --history 0 风险”是 2026-12-14 扫描器结果，不改历史回执，以本回执/勘误为准。
 - **继承未闭环（非本轮新增、非本轮范围）**：W1 批历史提交作者为业主身份、无 AI trailer（GIT-14 不合规，按 GIT-06 不改史）；`data/ref/nameb.txt`、`data/samples/明代进士人名1.2w.txt` 来源 URL 未登记（P3；内容已核无个人信息，`data/README.md` §5）；`export_gender_guess.py:25` 硬编码 name_nlp 路径（COD-11 边界基线内既有项）；v2.2.0 训练运行无台账且输入已删、不可重建（`runs/README.md` §4）；2010s+ 真实数据源（P1 路线图阻塞项，需新数据源）。
 - **环境差异**：本机契约 CSV/产物齐备，`bash scripts/check.sh --full` 为 39 PASS / 0 SKIP / 0 FAIL；`git archive HEAD` 干净副本为 18 PASS / 12 SKIP / 0 FAIL（SKIP 为契约 CSV 不在场，属预期）；`check_secrets` 提示 7 个 >1024KB 文本超过默认单文件上限未扫描（治理工具固有盲区，当前树 0 命中）。
+- **未提交改动**：无（§6 所列验证在 HEAD `088f86b`、工作区干净时执行；本回执 `dd1a0a4` 与 HANDOVER 收尾改动随交付提交，交付 HEAD 见 §6 末行）。
 - **范围外**：未改治理仓、其他项目或历史回执正文（review-1213 仅第 146 行按 SEC-01 最小脱敏并另写勘误）；未改 registry、未 pull/push/reset/checkout/改历史、未建/切分支。
 
 ## 6. 验收记录（以治理侧 `reports/CURRENT.md` 与审计台账为准）
